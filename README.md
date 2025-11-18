@@ -25,13 +25,26 @@ Redis часто называют NoSQL-хранилищем, так как он
 - TTL key — узнать, сколько секунд осталось до удаления ключа.
 - DEL key — удалить ключ.
 
+<b>ЗАПУСК</b>
+- docker run --name redis -p 6379:6379 redis
+- go run ./cmd/server
+- РАБОТАЕТ на 8081
+
 В работе реализованы следующие эндпоинты и их функции:
 
-1. /set key vlue - сохранить данные в Redis по ключу и значению (время жизни 10 сек)
+1. Сохранить данные в Redis по ключу и значению (время жизни 10 сек)
+
+```bash
+http://localhost:8081/set?key=test&value=hello"
+```
  
    <img width="974" height="360" alt="image" src="https://github.com/user-attachments/assets/e2a67dac-6592-4911-91fb-5af2a8a2a5c4" />
 
-2. /ttl - посмотреть время жизни ключа
+2. Посмотреть время жизни ключа
+
+```bash
+   http://localhost:8081/ttl?key=test
+```
 
    <img width="974" height="355" alt="image" src="https://github.com/user-attachments/assets/ca18ace4-d019-49d0-b2be-d996b430aa62" />
 
@@ -39,11 +52,18 @@ Redis часто называют NoSQL-хранилищем, так как он
 
 3. /get получить данные из Redis по ключу
 
-    Данные если время не истекло
-    <img width="974" height="356" alt="image" src="https://github.com/user-attachments/assets/711f624c-e84b-4178-9ca8-b2a4785da801" />
+```bash
+http://localhost:8081/get?key=test
+```
+<br>
 
-    Если истекло
-   <img width="974" height="377" alt="image" src="https://github.com/user-attachments/assets/2a156db6-171c-4526-9c8b-2c8f9701320e" />
+Данные если время не истекло
+    
+   ![Image 1](https://github.com/user-attachments/assets/711f624c-e84b-4178-9ca8-b2a4785da801)
+
+Если истекло
+    
+   ![Image 1](https://github.com/user-attachments/assets/2a156db6-171c-4526-9c8b-2c8f9701320e)
 
 <b>Контрольные вопросы</b>
 
